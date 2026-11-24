@@ -1,4 +1,4 @@
-from health_db import INFO, save, load
+from .health_db import INFO, save, load
 
 class PatientLogic:
     def __init__(self):

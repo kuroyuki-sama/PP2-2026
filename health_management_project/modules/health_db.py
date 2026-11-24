@@ -106,7 +106,12 @@ def save(patient_list):
 def load(file_type=json):
     if file_type == "json":
         with open(json_path, "r", encoding="utf-8") as f:
-            total_information = json.load(f)
+            content = f.read().strip()
+
+            if not content:
+                return []
+
+            total_information = json.loads(content)
 
     elif file_type == "csv":
         total_information = []

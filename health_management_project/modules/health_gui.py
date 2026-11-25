@@ -86,9 +86,9 @@ class PatientGUI:
 
         # 왼쪽 버튼 생성
         left_buttons = [
-            ("추가", self.add_patient),
-            ("검색", self.search_patient),
-            ("수정", self.update_patient)
+            ("추가", self.show_add_screen),
+            ("검색", self.show_search_screen),
+            ("수정", self.show_update_screen)
         ]
 
         for text, command in left_buttons:
@@ -100,8 +100,8 @@ class PatientGUI:
 
         # 오른쪽 버튼 생성
         right_buttons = [
-            ("삭제", self.delete_patient),
-            ("확인", self.show_patient_list),
+            ("삭제", self.show_delete_screen),
+            ("목록", self.show_list_screen),
             ("종료", self.exit_program)
         ]
 
@@ -111,6 +111,8 @@ class PatientGUI:
                 text,
                 command
             )
+
+        self.show_welcome()
 
     # 공통 버튼 생성 메서드
     def create_button(self, parent, text, command):
@@ -151,6 +153,52 @@ class PatientGUI:
 
     def exit_program(self):
         self.root.destroy()
+
+    # 버튼을 눌렀을 때 나오는 화면들
+    def clear_display(self): #content_frame distroy 시키기?
+        for widget in self.display_frame.winfo_children():
+            widget.destroy()
+
+    def show_welcome(self): #content_frame 에 Label로 띄우기
+        self.clear_display()
+
+        welcome_Label = tk.Label(self.display_frame, text="WELCOME!", font=("Arial", 28, "bold"), fg="#263445", bg="#E8EDF2")
+        welcome_Label.pack(pady=(100, 20))
+
+        guide_label = tk.Label(self.display_frame, text="원하는 기능을 좌우 버튼에서 선택해주세요.", 
+            font=("Arial", 13),
+            fg="#526273",
+            bg="#E8EDF2"
+        )
+
+    def show_add_screen(self): #logic 파일의 add_patient와 엮기, Entry 5개 작성란 
+        self.clear_display()
+        self.add_name = tk.Label(self.display_frame, text="이름 : ", bg="#ffffff")
+        self.add_name.place(x=122, y=52, width=90, height=26)
+
+        self.add_age = tk.Label(self.display_frame, text="나이 : ", bg="#ffffff")
+        self.add_age.place(x=122, y=90, width=90, height=26)
+
+        self.add_gender = tk.Label(self.display_frame, text="성별 : ", bg="#ffffff")
+        self.add_gender.place(x=122, y=129, width=90, height=26)
+
+        self.add_height = tk.Label(self.display_frame, text="키 : ", bg="#ffffff")
+        self.add_height.place(x=122, y=212, width=90, height=26)
+
+    def show_update_screen(self): # search 화면처럼 ID와 name 중 하나 택하는 창 -> 해당 환자의 키 or 몸무게 수정하는 창
+        self.clear_display()
+
+    def id_or_name(self): # ID or Name 을 택하는 창
+        self.clear_display()
+
+    def show_search_screen(self): # id_or_name 에서 받은 결과값을 기반으로 환자 검색
+        self.clear_display()
+
+    def show_delete_screen(self): # 얘도 id_or_name 에서 결과값 받아서 기반으로 삭제해도 될듯
+        self.clear_display()
+
+    def show_list_screen(self): # 화면에 print해놓기
+        self.clear_display()
 
     # GUI 실행
     def mainloop(self):

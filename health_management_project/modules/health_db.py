@@ -7,10 +7,23 @@ data_path = os.path.join(base_dir, "data")
 
 class INFO:
     id = 1
-    def __init__(self, name, birth_year, gender, height, weight, bmi = None, status = None):
-        self.name, self.birth_year, self.gender, self.height, self.weight, self.bmi, self.status = name, birth_year, gender, height, weight, bmi, status
-        self.id = f"P2026-{INFO.id:04d}"
-        INFO.id += 1
+    def __init__(
+    self, name, birth_year, gender,
+    height, weight, bmi=None, status=None, patient_id=None
+    ):
+        self.name = name
+        self.birth_year = birth_year
+        self.gender = gender
+        self.height = height
+        self.weight = weight
+        self.bmi = bmi
+        self.status = status
+
+        if patient_id is None:
+            self.id = f"P2026-{INFO.id:04d}"
+            INFO.id += 1
+        else:
+            self.id = patient_id
 
         self.check_bmi()
 
@@ -34,13 +47,22 @@ class INFO:
 
     @classmethod
     def from_dict(cls, data):
+        patient_id = data["id"]
+
+        # 기존 ID에서 숫자 부분 추출
+        id_number = int(patient_id.split("-")[-1])
+
+        # 다음에 생성할 ID 번호 갱신
+        if cls.id <= id_number:
+            cls.id = id_number + 1
+            
         return cls(
-            data["id"],
-            data["name"],
-            data["birth_year"],
-            data["gender"],
-            data["height"],
-            data["weight"],
+            name=data["name"],
+            birth_year=data["birth_year"],
+            gender=data["gender"],
+            height=data["height"],
+            weight=data["weight"],
+            patient_id=data["id"]
         )
 
 # health_logic 으로 이동

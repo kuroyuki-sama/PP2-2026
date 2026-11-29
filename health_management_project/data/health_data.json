@@ -1,3 +1,22 @@
 [
-    
+    {
+        "id": "P2026-0002",
+        "name": "김세훈",
+        "birth_year": 23,
+        "gender": "남",
+        "height": 187,
+        "weight": 83,
+        "BMI": 23.74,
+        "status": "비만"
+    },
+    {
+        "id": "P2026-0003",
+        "name": "오시은",
+        "birth_year": 21,
+        "gender": "여",
+        "height": 166,
+        "weight": 52,
+        "BMI": 18.87,
+        "status": "정상"
+    }
 ]

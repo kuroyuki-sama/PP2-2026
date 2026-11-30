@@ -18,5 +18,15 @@
         "weight": 52,
         "BMI": 18.87,
         "status": "정상"
+    },
+    {
+        "id": "P2026-0004",
+        "name": "김민석",
+        "birth_year": 21,
+        "gender": "남",
+        "height": 177,
+        "weight": 65,
+        "BMI": 20.75,
+        "status": "정상"
     }
 ]

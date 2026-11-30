@@ -155,6 +155,7 @@ class PatientGUI:
             fg="#526273",
             bg="#E8EDF2"
         )
+        guide_label.pack(pady=(150, 20))
 
     def show_add_screen(self): #logic 파일의 add_patient와 엮기, Entry 5개 작성란 
         self.clear_display()

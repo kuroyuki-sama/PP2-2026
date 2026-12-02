@@ -516,6 +516,18 @@ class PatientGUI:
         if search_type == "ID":
             result = self.logic.search_patient(ID=search_value)
         else:
+            # 동명이인 확인
+            matches = [
+                patient for patient in self.logic.patient_list
+                if patient.name == search_value
+            ]
+
+            if len(matches) > 1:
+                self.search_result.config(
+                    text="동명이인이 존재합니다.\n정확한 환자 ID로 검색해주세요."
+                )
+                return
+
             result = self.logic.search_patient(name=search_value)
 
         if result is None:
